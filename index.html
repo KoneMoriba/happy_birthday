@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0a0a12;
+            --accent: #c4a484;
+            --accent-soft: rgba(196, 164, 132, 0.35);
+            --card: rgba(18, 18, 28, 0.75);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #e8e4df;
+            --text-muted: rgba(232, 228, 223, 0.55);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: "Outfit", system-ui, sans-serif;
+            color: var(--text);
+            background: var(--bg-deep);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: clamp(1.25rem, 4vw, 2.5rem);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fond dégradé + halos */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120, 90, 140, 0.25), transparent 55%),
+                radial-gradient(ellipse 60% 40% at 100% 50%, rgba(70, 100, 160, 0.12), transparent 50%),
+                radial-gradient(ellipse 50% 35% at 0% 80%, rgba(196, 164, 132, 0.08), transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: min(960px, 100%);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+        }
+
+        header h1 {
+            font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin: 0 0 0.4rem;
+            background: linear-gradient(135deg, #f5f0ea 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        .player-shell {
+            border-radius: clamp(12px, 2vw, 20px);
+            padding: 1px;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.18) 0%,
+                var(--border) 40%,
+                rgba(196, 164, 132, 0.15) 100%
+            );
+            box-shadow:
+                0 0 0 1px rgba(0, 0, 0, 0.4),
+                0 24px 80px -20px rgba(0, 0, 0, 0.65),
+                0 0 120px -40px var(--accent-soft);
+        }
+
+        .player-inner {
+            border-radius: inherit;
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: clamp(0.5rem, 1.5vw, 0.75rem);
+            overflow: hidden;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: min(70vh, 720px);
+            border-radius: clamp(8px, 1.5vw, 14px);
+            vertical-align: middle;
+            background: #000;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <h1>Happy birthday</h1>
+            <p>Que du bonheur</p>
+        </header>
+        <div class="player-shell">
+            <div class="player-inner">
+                <video src="video.mp4" controls playsinline preload="metadata">
+                    Votre navigateur ne prend pas en charge la lecture vidéo.
+                </video>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
